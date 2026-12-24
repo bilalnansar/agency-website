@@ -405,7 +405,7 @@ export default function Footer() {
         <div className="flex flex-col items-center justify-between gap-5 border-t border-white/10 py-7 text-center sm:flex-row sm:text-left">
 
           <p className="text-xs text-white/40 sm:text-sm">
-© {new Date().getFullYear()} DigitalNgage — All rights reserved          </p>
+© 2026 DigitalNgage — All rights reserved          </p>
 
           <motion.a
             href="#top"
