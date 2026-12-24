@@ -1,7 +1,7 @@
 
 "use client";
 
-import { use, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -523,8 +523,7 @@ function TableOfContents({ sections }) {
   );
 }
 
-export default function BlogDetail({ params }) {
-  const { slug } = use(params);
+export default function BlogDetail({ slug }) {
 
   const post = articles.find((article) => article.slug === slug);
 

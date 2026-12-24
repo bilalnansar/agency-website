@@ -1,5 +1,7 @@
 import BlogDetail from "@/components/BlogDetail";
 
-export default function BlogDetailPage({ params }) {
-  return <BlogDetail params={params} />;
+export default async function BlogDetailPage({ params }) {
+  const { slug } = await params;
+
+  return <BlogDetail slug={slug} />;
 }
