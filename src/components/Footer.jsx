@@ -249,7 +249,7 @@ export default function Footer() {
               style={{
                 transformStyle: "preserve-3d",
               }}
-              className="origin-left text-3xl font-black tracking-tight sm:text-4xl"
+              className="origin-left text-3xl font-black tracking-tight sm:text-4xl sm: text-white"
             >
               Digital
               <span className="text-[#ff5a0a]">N</span>

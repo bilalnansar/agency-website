@@ -15,7 +15,7 @@ import {
   useSpring,
 } from "framer-motion";
 
-import { ArrowRight, Menu, X, LogOut } from "lucide-react";
+import { ArrowRight, X, LogOut } from "lucide-react";
 
 const links = [
   { label: "Home", href: "/" },
@@ -108,7 +108,7 @@ export default function Navbar() {
         if (active) {
           setIsLoggedIn(response.ok);
         }
-      } catch (error) {
+      } catch {
         if (active) {
           setIsLoggedIn(false);
         }
@@ -295,11 +295,7 @@ export default function Navbar() {
           >
             <div className="flex w-[21px] flex-col items-center justify-center gap-[5px]">
               <motion.span
-                animate={
-                  open
-                    ? { rotate: 45, y: 7 }
-                    : { rotate: 0, y: 0 }
-                }
+                animate={open ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
                 className="h-[2px] w-full rounded-full bg-current"
               />
 
@@ -312,11 +308,7 @@ export default function Navbar() {
               />
 
               <motion.span
-                animate={
-                  open
-                    ? { rotate: -45, y: -7 }
-                    : { rotate: 0, y: 0 }
-                }
+                animate={open ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
                 className="h-[2px] w-full rounded-full bg-current"
               />
             </div>
@@ -348,6 +340,7 @@ export default function Navbar() {
                 }}
                 className="fixed left-0 top-0 z-[100] flex h-[100dvh] w-[85%] max-w-[360px] flex-col border-r border-white/10 bg-[#101018] px-6 pb-8 pt-7 shadow-[20px_0_80px_rgba(0,0,0,0.45)] lg:hidden"
               >
+
                 {/* DRAWER HEADER */}
                 <div className="flex items-center justify-between border-b border-white/10 pb-7">
                   <Link
@@ -370,7 +363,7 @@ export default function Navbar() {
                     type="button"
                     onClick={() => setOpen(false)}
                     aria-label="Close menu"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-white transition-all hover:bg-[#FF541D]"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-white transition-all hover:border-white hover:bg-white hover:text-black"
                   >
                     <X size={20} />
                   </button>
@@ -404,21 +397,35 @@ export default function Navbar() {
                         <Link
                           href={link.href}
                           onClick={() => setOpen(false)}
-                          className={`group flex items-center justify-between rounded-xl px-4 py-4 text-[15px] font-semibold transition-all duration-300 ${
-                            active
-                              ? "bg-white text-[#101018]"
-                              : "border border-transparent text-white/80 hover:border-white/10 hover:bg-white/[0.06] hover:text-[#FF541D]"
-                          }`}
+                          style={{
+                            backgroundColor: active ? "#FFFFFF" : "#101018",
+                            borderColor: active
+                              ? "#FFFFFF"
+                              : "rgba(255,255,255,0.20)",
+                            color: active ? "#101018" : "#FFFFFF",
+                          }}
+                          className="group flex items-center justify-between rounded-xl border px-4 py-4 text-[15px] font-semibold transition-all duration-300"
                         >
-                          <span>{link.label}</span>
+                          <span
+                            style={{
+                              color: active ? "#101018" : "#FFFFFF",
+                              display: "inline-block",
+                              opacity: 1,
+                              visibility: "visible",
+                            }}
+                          >
+                            {link.label}
+                          </span>
 
                           <ArrowRight
                             size={17}
-                            className={`transition-transform duration-300 group-hover:translate-x-1 ${
-                              active
-                                ? "text-[#FF541D]"
-                                : "text-white/30"
-                            }`}
+                            color={active ? "#101018" : "#FFFFFF"}
+                            style={{
+                              flexShrink: 0,
+                              opacity: 1,
+                              visibility: "visible",
+                            }}
+                            className="transition-transform duration-300 group-hover:translate-x-1"
                           />
                         </Link>
                       </motion.div>
@@ -448,19 +455,35 @@ export default function Navbar() {
                       type="button"
                       onClick={handleLogout}
                       disabled={loading}
-                      className="mb-3 flex w-full items-center justify-center gap-3 rounded-full border border-white/20 px-6 py-4 text-sm font-bold text-white transition-all hover:border-[#FF541D] hover:bg-[#FF541D] disabled:opacity-60"
+                      style={{
+                        backgroundColor: "#101018",
+                        borderColor: "rgba(255,255,255,0.25)",
+                        color: "#FFFFFF",
+                      }}
+                      className="mb-3 flex w-full items-center justify-center gap-3 rounded-full border px-6 py-4 text-sm font-bold transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      {loading ? "Logging out..." : "Logout"}
-                      <LogOut size={18} />
+                      <span style={{ color: "#FFFFFF" }}>
+                        {loading ? "Logging out..." : "Logout"}
+                      </span>
+
+                      <LogOut size={18} color="#FFFFFF" />
                     </button>
                   ) : (
                     <Link
                       href="/auth"
                       onClick={() => setOpen(false)}
-                      className="mb-3 flex w-full items-center justify-center gap-3 rounded-full border border-white/20 px-6 py-4 text-sm font-bold text-white transition-all hover:border-[#FF541D] hover:bg-[#FF541D]"
+                      style={{
+                        backgroundColor: "#101018",
+                        borderColor: "rgba(255,255,255,0.25)",
+                        color: "#FFFFFF",
+                      }}
+                      className="mb-3 flex w-full items-center justify-center gap-3 rounded-full border px-6 py-4 text-sm font-bold transition-all duration-300"
                     >
-                      Login
-                      <ArrowRight size={18} />
+                      <span style={{ color: "#FFFFFF" }}>
+                        Login
+                      </span>
+
+                      <ArrowRight size={18} color="#FFFFFF" />
                     </Link>
                   )}
 
@@ -468,13 +491,13 @@ export default function Navbar() {
                   <Link
                     href="/contact"
                     onClick={() => setOpen(false)}
-                    className="group flex w-full items-center justify-center gap-3 rounded-full bg-[#FF541D] px-6 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-white hover:text-[#101018]"
+                    className="group flex w-full items-center justify-center gap-3 rounded-full border border-[#FF541D] bg-[#FF541D] px-6 py-4 text-sm font-bold text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-black"
                   >
                     Free Audit
 
                     <ArrowRight
                       size={18}
-                      className="transition-transform group-hover:translate-x-1"
+                      className="transition-transform duration-300 group-hover:translate-x-1"
                     />
                   </Link>
 
